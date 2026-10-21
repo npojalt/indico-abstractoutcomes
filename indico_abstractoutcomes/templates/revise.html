@@ -1,0 +1,18 @@
+{% extends 'events/display/conference/base.html' %}
+{% from 'forms/_form.html' import form_header, form_rows, form_footer %}
+
+{% block title %}{% trans %}Submit a revision{% endtrans %}: #{{ abstract.friendly_id }}{% endblock %}
+
+{% block content %}
+    {% set outcome = abstract.abstractoutcomes_outcome %}
+    <p>
+        {% trans status=outcome.status.author_title %}The committee has asked for a revision ({{ status }}). Edit
+        your abstract below; the committee is told as soon as you submit.{% endtrans %}
+    </p>
+    {{ form_header(form) }}
+    {{ form_rows(form) }}
+    {% call form_footer(form) %}
+        <input class="i-button big highlight" type="submit" value="{% trans %}Submit revision{% endtrans %}">
+        <a class="i-button big" href="{{ url_for_plugin('abstractoutcomes.discussion', abstract) }}">{% trans %}Cancel{% endtrans %}</a>
+    {% endcall %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'emails/base_i18n.txt' %}
+
+{% block subject -%}
+    {% if message.kind.name == 'revision_submitted' -%}
+        {% trans id=abstract.friendly_id %}Abstract #{{ id }} revised and ready for another look{% endtrans %}
+    {%- else -%}
+        {% trans id=abstract.friendly_id %}New message on abstract #{{ id }}{% endtrans %}
+    {%- endif %}
+{%- endblock %}
+
+{% block header_recipient %}{% trans %}Dear convener,{% endtrans %}{% endblock %}
+
+{% block body -%}
+{% if message.kind.name == 'revision_submitted' -%}
+{% trans id=abstract.friendly_id, title=abstract.title -%}
+The authors of abstract #{{ id }} "{{ title }}" have submitted a revision. It is ready for another look.
+{%- endtrans %}
+{%- else -%}
+{% trans name=sender, id=abstract.friendly_id, title=abstract.title -%}
+{{ name }} wrote on abstract #{{ id }} "{{ title }}".
+{%- endtrans %}
+{%- endif %}
+{% if message.body %}
+{{ message.body }}
+{% endif %}
+{{ url_for_plugin('abstractoutcomes.discussion', abstract, _external=true) }}
+{%- endblock %}

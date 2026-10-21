@@ -1,0 +1,24 @@
+{% extends 'events/display/conference/base.html' %}
+{% from 'abstractoutcomes:_macros.html' import status_tag %}
+
+{% block title %}{% trans %}My abstract discussions{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% if abstracts %}
+        <table class="i-table-widget">
+            <thead><tr><th>#</th><th>{% trans %}Abstract{% endtrans %}</th><th>{% trans %}Status{% endtrans %}</th></tr></thead>
+            <tbody>
+                {% for abstract in abstracts %}
+                    {% set outcome = abstract.abstractoutcomes_outcome %}
+                    <tr>
+                        <td>{{ abstract.friendly_id }}</td>
+                        <td><a href="{{ url_for_plugin('abstractoutcomes.discussion', abstract) }}">{{ abstract.title }}</a></td>
+                        <td>{% if outcome %}{{ status_tag(outcome.status, for_author=true) }}{% else %}{{ abstract.public_state.title }}{% endif %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="i-callout">{% trans %}None of your abstracts has a discussion yet.{% endtrans %}</div>
+    {% endif %}
+{% endblock %}

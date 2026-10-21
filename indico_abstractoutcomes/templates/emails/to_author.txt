@@ -1,0 +1,29 @@
+{% extends 'emails/base_i18n.txt' %}
+
+{% block subject -%}
+    {% if message.kind.name == 'status_change' and message.status -%}
+        {% trans id=abstract.friendly_id, status=message.status.author_title %}Abstract #{{ id }}: {{ status }}{% endtrans %}
+    {%- else -%}
+        {% trans id=abstract.friendly_id %}New message about your abstract #{{ id }}{% endtrans %}
+    {%- endif %}
+{%- endblock %}
+
+{% block header_recipient %}{% trans %}Dear author,{% endtrans %}{% endblock %}
+
+{% block body -%}
+{% trans title=abstract.title, event=abstract.event.title -%}
+About your abstract "{{ title }}" submitted to {{ event }}:
+{%- endtrans %}
+
+{% if message.kind.name == 'status_change' and message.status -%}
+{% trans status=message.status.author_title %}Status: {{ status }}{% endtrans %}
+{% if message.status.allows_revision %}{% trans %}You can submit a revised version from the discussion page.{% endtrans %}{% endif %}
+{% endif %}
+{%- if message.body %}
+{{ sender }}:
+
+{{ message.body }}
+{% endif %}
+{% trans %}Read the discussion and reply here:{% endtrans %}
+{{ url_for_plugin('abstractoutcomes.discussion', abstract, _external=true) }}
+{%- endblock %}

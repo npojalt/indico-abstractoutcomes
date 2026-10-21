@@ -1,0 +1,70 @@
+{% extends 'events/display/conference/base.html' %}
+{% from 'abstractoutcomes:_macros.html' import status_tag %}
+
+{% block title %}{% trans %}Abstract outcomes{% endtrans %}{% endblock %}
+
+{% block content %}
+    <form method="get" class="flexrow" style="gap: 1em; align-items: flex-end; margin-bottom: 1em; flex-wrap: wrap;">
+        <label>{% trans %}Track{% endtrans %}<br>
+            <select name="track">
+                <option value="">{% trans %}All my tracks{% endtrans %}</option>
+                {% for track in event.tracks %}
+                    <option value="{{ track.id }}" {% if track.id == track_id %}selected{% endif %}>{{ track.title }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>{% trans %}Status{% endtrans %}<br>
+            <select name="status">
+                <option value="">{% trans %}Any{% endtrans %}</option>
+                <option value="-1" {% if status_id == -1 %}selected{% endif %}>{% trans %}No status{% endtrans %}</option>
+                {% for status in statuses %}
+                    <option value="{{ status.id }}" {% if status.id == status_id %}selected{% endif %}>{{ status.title }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="i-button" type="submit">{% trans %}Filter{% endtrans %}</button>
+    </form>
+
+    {% if rows %}
+        <table class="i-table-widget">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>{% trans %}Abstract{% endtrans %}</th>
+                    <th>{% trans %}Tracks{% endtrans %}</th>
+                    <th>{% trans %}Status{% endtrans %}</th>
+                    <th>{% trans %}Last activity{% endtrans %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for abstract, outcome, last in rows %}
+                    <tr>
+                        <td>{{ abstract.friendly_id }}</td>
+                        <td><a href="{{ url_for_plugin('abstractoutcomes.discussion', abstract) }}">{{ abstract.title }}</a></td>
+                        <td>{{ abstract.reviewed_for_tracks|map(attribute='title')|sort|join(', ') }}</td>
+                        <td>
+                            {% if outcome %}
+                                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: .3em;">
+                                    {{ status_tag(outcome.status) }}
+                                    {% if outcome.awaiting_committee %}
+                                        <span class="i-tag highlight" title="{% trans %}The author submitted a revision{% endtrans %}">{% trans %}Revised — your turn{% endtrans %}</span>
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <span class="text-superfluous">{% trans %}Under review{% endtrans %}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if last %}
+                                {{ last.created_dt|format_datetime('short') }}
+                                {% if last.role.name == 'author' %}<span class="i-tag warning">{% trans %}author wrote{% endtrans %}</span>{% endif %}
+                            {% else %}<span class="text-superfluous">—</span>{% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="i-callout">{% trans %}No abstracts match.{% endtrans %}</div>
+    {% endif %}
+{% endblock %}

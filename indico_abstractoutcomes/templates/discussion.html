@@ -1,0 +1,109 @@
+{% extends 'events/display/conference/base.html' %}
+{% from 'abstractoutcomes:_macros.html' import csrf, status_tag %}
+{% from 'forms/_form.html' import form_rows %}
+
+{% block title %}#{{ abstract.friendly_id }} {{ abstract.title }}{% endblock %}
+
+{% block content %}
+    {% set for_author = role == MessageRole.author %}
+    <div class="flexrow f-j-space-between" style="gap: 1em; flex-wrap: wrap; margin-bottom: 1em;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: .3em;">
+            {% if outcome %}
+                {% trans %}Status:{% endtrans %} {{ status_tag(outcome.status, for_author=for_author) }}
+                {% if outcome.awaiting_committee and not for_author %}
+                    <span class="i-tag highlight">{% trans %}Revised — ready for another look{% endtrans %}</span>
+                {% elif outcome.awaiting_committee %}
+                    <span class="text-superfluous">{% trans %}Revision submitted — waiting for the committee.{% endtrans %}</span>
+                {% endif %}
+            {% else %}
+                {% trans %}Status:{% endtrans %} <span class="i-tag">{{ abstract.public_state.title }}</span>
+            {% endif %}
+            {% if waitlist and role == MessageRole.committee %}
+                <span class="i-tag highlight">{% trans track=waitlist[0], rank=waitlist[1] %}Waitlisted #{{ rank }} in {{ track }}{% endtrans %}</span>
+            {% endif %}
+        </div>
+        <div class="toolbar">
+            {% if role == MessageRole.committee %}
+                <a class="i-button" href="{{ url_for('abstracts.display_abstract', abstract) }}">{% trans %}Abstract page{% endtrans %}</a>
+            {% endif %}
+            {% if can_revise %}
+                <a class="i-button highlight icon-edit" href="{{ url_for_plugin('abstractoutcomes.revise', abstract) }}">{% trans %}Submit revision{% endtrans %}</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <details class="i-box" style="margin-bottom: 1.5em;" {% if for_author %}open{% endif %}>
+        <summary class="i-box-header" style="cursor: pointer;"><span class="i-box-title">{% trans %}The abstract{% endtrans %}</span></summary>
+        <div class="i-box-content js-mathjax">
+            <h3>{{ abstract.title }}</h3>
+            {{ abstract.description }}
+        </div>
+    </details>
+
+    {% if status_form %}
+        <div class="i-box" style="margin-bottom: 1.5em;">
+            <div class="i-box-header"><div class="i-box-title">{% trans %}Set the outcome{% endtrans %}</div></div>
+            <div class="i-box-content">
+                <form method="post" action="{{ url_for_plugin('abstractoutcomes.set_status', abstract) }}">
+                    {{ csrf() }}
+                    {{ form_rows(status_form) }}
+                    <button class="i-button highlight" type="submit">{% trans %}Set status and tell the author{% endtrans %}</button>
+                </form>
+                {% if outcome %}
+                    <form method="post" action="{{ url_for_plugin('abstractoutcomes.clear_status', abstract) }}" style="margin-top: .6em;">
+                        {{ csrf() }}
+                        <button class="i-button" type="submit">{% trans %}Clear status{% endtrans %}</button>
+                    </form>
+                {% endif %}
+                <p class="text-superfluous" style="margin-top: .6em;">
+                    {%- trans %}Accept and reject in Indico's own judgment step, on the abstract page. A status set
+                    here is cleared automatically when the abstract is decided.{% endtrans -%}
+                </p>
+            </div>
+        </div>
+    {% endif %}
+
+    <h3>{% trans %}Discussion{% endtrans %}</h3>
+    {% if not messages %}
+        <div class="i-callout">{% trans %}No messages yet.{% endtrans %}</div>
+    {% endif %}
+    <div id="abstractoutcomes-thread">
+        {% for message, name in messages %}
+            <div class="i-box" style="margin-bottom: .8em;{% if message.committee_only %} border-style: dashed;{% endif %}"
+                 data-role="{{ message.role.name }}">
+                <div class="i-box-header">
+                    <div class="i-box-title">
+                        <strong class="js-poster">{{ name }}</strong>
+                        <span class="text-superfluous">{{ message.created_dt|format_datetime('short') }}</span>
+                        {% if message.committee_only %}<span class="i-tag" style="font-size: .75rem; vertical-align: middle;">{% trans %}committee only{% endtrans %}</span>{% endif %}
+                    </div>
+                </div>
+                <div class="i-box-content">
+                    {% if message.kind == MessageKind.status_change %}
+                        {% if message.status %}
+                            <div>{% trans %}Set the status to{% endtrans %} {{ status_tag(message.status, for_author=for_author) }}</div>
+                        {% else %}
+                            <div class="text-superfluous">{% trans %}Cleared the status.{% endtrans %}</div>
+                        {% endif %}
+                    {% elif message.kind == MessageKind.revision_submitted %}
+                        <div><span class="i-tag success">{% trans %}Submitted a revision{% endtrans %}</span></div>
+                    {% endif %}
+                    {% if message.body %}<div style="white-space: pre-wrap; margin-top: .4em;">{{ message.body }}</div>{% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if message_form %}
+        <form method="post" action="{{ url_for_plugin('abstractoutcomes.post', abstract) }}" style="margin-top: 1em;">
+            {{ csrf() }}
+            {{ form_rows(message_form) }}
+            <button class="i-button highlight" type="submit">{% trans %}Post{% endtrans %}</button>
+        </form>
+        {% if role == MessageRole.reviewer %}
+            <p class="text-superfluous">{% trans %}The authors see you as "Reviewer" with a number, never by name.{% endtrans %}</p>
+        {% elif role == MessageRole.committee %}
+            <p class="text-superfluous">{% trans %}Authors see your messages signed with the committee's name, not yours.{% endtrans %}</p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

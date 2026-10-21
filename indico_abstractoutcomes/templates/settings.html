@@ -1,0 +1,43 @@
+{% extends 'events/management/base.html' %}
+{% from 'forms/_form.html' import form_header, form_rows, form_footer %}
+{% from 'abstractoutcomes:_macros.html' import csrf, status_tag %}
+
+{% block title %}{% trans %}Abstract outcomes{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="i-callout" style="margin-bottom: 1em;">
+        <a href="{{ url_for_plugin('abstractoutcomes.list', event) }}">{% trans %}Open the outcomes list{% endtrans %}</a>
+    </div>
+
+    <h3>{% trans %}Statuses{% endtrans %}</h3>
+    <p class="text-superfluous">{% trans %}Interim outcomes the committee can give an abstract before deciding it. Accept and reject stay in Indico's own judgment step.{% endtrans %}</p>
+    <table class="i-table-widget" style="margin-bottom: .8em;">
+        <thead><tr><th>{% trans %}Name{% endtrans %}</th><th>{% trans %}Shown to the author as{% endtrans %}</th><th>{% trans %}Revision allowed{% endtrans %}</th><th></th></tr></thead>
+        <tbody>
+            {% for status in statuses %}
+                <tr>
+                    <td>{{ status_tag(status) }}</td>
+                    <td>{{ status.author_title }}</td>
+                    <td>{{ '✓' if status.allows_revision else '—' }}</td>
+                    <td style="white-space: nowrap;">
+                        <a class="i-button icon-edit" href="{{ url_for_plugin('abstractoutcomes.status_edit', event, status_id=status.id) }}" title="{% trans %}Edit{% endtrans %}"></a>
+                        <form method="post" style="display: inline;" action="{{ url_for_plugin('abstractoutcomes.status_delete', event, status_id=status.id) }}" data-title="{% trans %}Remove status{% endtrans %}" data-confirm="{% trans name=status.title %}Remove the status “{{ name }}”? Abstracts that have it keep it until changed.{% endtrans %}">
+                            {{ csrf() }}
+                            <button class="i-button icon-remove danger" type="submit" title="{% trans %}Remove{% endtrans %}"></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" class="text-superfluous">{% trans %}No statuses.{% endtrans %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a class="i-button icon-plus" href="{{ url_for_plugin('abstractoutcomes.status_create', event) }}">{% trans %}Add status{% endtrans %}</a>
+
+    <h3 style="margin-top: 2em;">{% trans %}Discussion settings{% endtrans %}</h3>
+    {{ form_header(form) }}
+    {{ form_rows(form) }}
+    {% call form_footer(form) %}
+        <input class="i-button big highlight" type="submit" value="{% trans %}Save{% endtrans %}">
+    {% endcall %}
+{% endblock %}

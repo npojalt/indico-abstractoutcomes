@@ -1,0 +1,7 @@
+{% macro csrf() -%}
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+{%- endmacro %}
+
+{% macro status_tag(status, for_author=false) -%}
+    <span class="i-tag {{ status.color }}">{{ status.author_title if for_author else status.title }}</span>
+{%- endmacro %}

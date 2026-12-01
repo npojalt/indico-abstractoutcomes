@@ -15,7 +15,7 @@ from indico.util.date_time import now_utc
 
 from indico_abstractoutcomes import _, contract
 from indico_abstractoutcomes.models.outcomes import (AbstractOutcome, MessageKind, MessageRole, OutcomeStatus,
-                                                     ReviewerLabel, ThreadMessage)
+                                                     ResendLog, ResendTarget, ReviewerLabel, ThreadMessage)
 
 
 #: Statuses a newly enabled event starts with, as (title, allows revision, colour).
@@ -35,10 +35,17 @@ def _settings():
 
 
 def is_reviewer(abstract, user):
-    """A core track reviewer of the abstract, or a reviewer assigned to it by Review Assignment."""
-    if abstract.can_review(user):
-        return True
-    return user in contract.first_value(contract.assigned_reviewers, abstract, default=set())
+    """Someone who has reviewed the abstract, and so may join its discussion.
+
+    Writing the review comes first: a reviewer who could read the thread
+    beforehand -- other reviewers' views, the committee's -- would no longer
+    review independently. When Review Assignment is active the reviewer must
+    also still hold the assignment (not have stepped aside or been excluded).
+    """
+    if not any(review.user == user for review in abstract.reviews):
+        return False
+    assigned = contract.first_value(contract.assigned_reviewers, abstract)
+    return assigned is None or user in assigned
 
 
 def user_role(abstract, user):
@@ -193,17 +200,30 @@ def can_submit_revision(abstract, user):
             and abstract.user_owns(user))
 
 
-def submit_revision(abstract, user, title, description, note=''):
+def revisable_fields(event):
+    """The custom abstract fields the organisers let authors change in a revision, in form order."""
+    allowed = set(_settings().get(event, 'revisable_fields'))
+    return [f for f in event.contribution_fields if f.is_active and f.id in allowed and f.field is not None]
+
+
+def submit_revision(abstract, user, title, description, note='', custom_fields_data=None):
     """Apply an author's revision through core, so core's log records what changed.
 
     Unlike core's own editing, this works after the CfA modification
-    deadline: the committee asked for it.
+    deadline: the committee asked for it. Reviews written before it go
+    stale, which Review Assignment hears about through the contract.
+
+    :param custom_fields_data: ``{'custom_<id>': value}`` for revisable fields only.
     """
     if not can_submit_revision(abstract, user):
         raise OutcomeError(_('This abstract is not open for a revision.'))
-    update_abstract(abstract, {'title': title, 'description': description})
+    allowed = {f'custom_{f.id}' for f in revisable_fields(abstract.event)}
+    custom = {k: v for k, v in (custom_fields_data or {}).items() if k in allowed}
+    update_abstract(abstract, {'title': title, 'description': description}, custom)
     abstract.abstractoutcomes_outcome.revision_submitted_dt = now_utc()
-    return post_message(abstract, user, MessageRole.author, note, kind=MessageKind.revision_submitted)
+    message = post_message(abstract, user, MessageRole.author, note, kind=MessageKind.revision_submitted)
+    contract.revision_submitted.send(abstract, user=user)
+    return message
 
 
 def clear_on_final_state(abstract, new_state):
@@ -218,3 +238,61 @@ def clear_on_final_state(abstract, new_state):
         outcome = abstract.abstractoutcomes_outcome
     if outcome is not None:
         db.session.delete(outcome)
+
+
+def resend_options(abstract):
+    """What the committee can send again for an abstract: ``{target: thread message or None}``.
+
+    The authors get the latest thing written to them; the committee the
+    latest thing written by an author or reviewer; the reviewers -- only with
+    Review Assignment, and only while someone still owes a review -- a
+    reminder.
+    """
+    options = {}
+    to_authors = (ThreadMessage.query
+                  .filter(ThreadMessage.abstract_id == abstract.id, ~ThreadMessage.committee_only,
+                          ThreadMessage.role != MessageRole.author)
+                  .order_by(ThreadMessage.created_dt.desc(), ThreadMessage.id.desc())
+                  .first())
+    if to_authors is not None:
+        options[ResendTarget.authors] = to_authors
+    to_committee = (ThreadMessage.query
+                    .filter(ThreadMessage.abstract_id == abstract.id, ThreadMessage.role != MessageRole.committee)
+                    .order_by(ThreadMessage.created_dt.desc(), ThreadMessage.id.desc())
+                    .first())
+    if to_committee is not None:
+        options[ResendTarget.committee] = to_committee
+    status = contract.first_value(contract.review_status, abstract)
+    if status and status['outstanding']:
+        options[ResendTarget.reviewers] = None
+    return options
+
+
+def last_resends(abstract):
+    """{target: the latest ResendLog} for an abstract."""
+    result = {}
+    for entry in (ResendLog.query.filter_by(abstract_id=abstract.id)
+                  .order_by(ResendLog.sent_dt.desc(), ResendLog.id.desc())):
+        result.setdefault(entry.target, entry)
+    return result
+
+
+def resend(abstract, target, user):
+    """Send a notification again. Returns how many people it went to (0 if there was nothing to send)."""
+    from indico_abstractoutcomes.notifications import notify_authors, notify_committee
+    options = resend_options(abstract)
+    if target not in options:
+        return 0
+    message = options[target]
+    if target == ResendTarget.authors:
+        count = notify_authors(message, resent=True)
+    elif target == ResendTarget.committee:
+        count = notify_committee(message, resent=True)
+    else:
+        count = contract.first_value(contract.remind_reviewers, abstract, default=0, user=user)
+    db.session.add(ResendLog(abstract=abstract, target=target, message=message, recipients=count, sent_by=user))
+    db.session.flush()
+    abstract.log(EventLogRealm.reviewing, LogKind.other, 'Abstract outcomes',
+                 f'Notification resent to {target.name} for {abstract.verbose_title}', user,
+                 data={'Recipients': count})
+    return count

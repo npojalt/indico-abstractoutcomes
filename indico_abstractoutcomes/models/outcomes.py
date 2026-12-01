@@ -125,3 +125,34 @@ class ReviewerLabel(db.Model):
 
     def __repr__(self):
         return format_repr(self, 'abstract_id', 'user_id', 'number')
+
+
+class ResendTarget(RichIntEnum):
+    __titles__ = [None, _('Authors'), _('Committee'), _('Reviewers')]
+    authors = 1
+    committee = 2
+    reviewers = 3
+
+
+class ResendLog(db.Model):
+    """A notification sent again by hand from the outcomes list."""
+
+    __tablename__ = 'resends'
+    __table_args__ = {'schema': 'plugin_abstractoutcomes'}
+
+    id = db.Column(db.Integer, primary_key=True)
+    abstract_id = db.Column(db.Integer, db.ForeignKey('event_abstracts.abstracts.id'), nullable=False, index=True)
+    target = db.Column(PyIntEnum(ResendTarget), nullable=False)
+    #: The thread message resent; None for a reminder to the reviewers.
+    message_id = db.Column(db.Integer, db.ForeignKey('plugin_abstractoutcomes.messages.id'), nullable=True)
+    #: How many people it went to.
+    recipients = db.Column(db.Integer, nullable=False, default=0)
+    sent_by_id = db.Column(db.Integer, db.ForeignKey('users.users.id'), nullable=False)
+    sent_dt = db.Column(UTCDateTime, nullable=False, default=now_utc)
+
+    abstract = db.relationship('Abstract', lazy=True)
+    message = db.relationship('ThreadMessage', lazy=True)
+    sent_by = db.relationship('User', lazy=True)
+
+    def __repr__(self):
+        return format_repr(self, 'id', 'abstract_id', target=None)

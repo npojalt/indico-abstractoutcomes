@@ -65,7 +65,7 @@
 
     <h3>{% trans %}Discussion{% endtrans %}</h3>
     {% if not messages %}
-        <div class="i-callout">{% trans %}No messages yet.{% endtrans %}</div>
+        <div class="info-message-box"><div class="message-box-content"><span class="icon"></span><div class="message-text">{% trans %}No messages yet.{% endtrans %}</div></div></div>
     {% endif %}
     <div id="abstractoutcomes-thread">
         {% for message, name in messages %}

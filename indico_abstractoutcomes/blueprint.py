@@ -7,8 +7,8 @@
 
 from indico.core.plugins import IndicoPluginBlueprint
 
-from indico_abstractoutcomes.controllers import (RHClearStatus, RHDiscussion, RHList, RHMine, RHPost, RHRevise,
-                                                 RHSetStatus, RHSettings, RHStatusDelete, RHStatusEdit)
+from indico_abstractoutcomes.controllers import (RHClearStatus, RHDiscussion, RHList, RHMine, RHPost, RHResend,
+                                                 RHRevise, RHSetStatus, RHSettings, RHStatusDelete, RHStatusEdit)
 
 
 # Every URL below 404s unless the event has the Abstract Outcomes feature on.
@@ -32,3 +32,4 @@ blueprint.add_url_rule('/abstract-outcomes/<int:abstract_id>/status', 'set_statu
 blueprint.add_url_rule('/abstract-outcomes/<int:abstract_id>/status/clear', 'clear_status', RHClearStatus,
                        methods=('POST',))
 blueprint.add_url_rule('/abstract-outcomes/<int:abstract_id>/revise', 'revise', RHRevise, methods=('GET', 'POST'))
+blueprint.add_url_rule('/abstract-outcomes/<int:abstract_id>/resend', 'resend', RHResend, methods=('POST',))

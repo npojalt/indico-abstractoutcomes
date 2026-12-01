@@ -9,8 +9,9 @@ their authors in which nobody but the committee learns who the reviewers are.
   author may submit a revision while it is set.
 - **Discussion thread on each abstract.** Conveners and organisers, the
   authors and, if the organisers allow it, the reviewers can write. A
-  message can be marked committee-only, which authors and reviewers never
-  see.
+  reviewer can read the thread only once they have submitted their own
+  review of the abstract, so that it cannot sway them. A message can be
+  marked committee-only, which authors and reviewers never see.
 - **Anonymous to authors.**
   - Committee messages are signed with the committee's name ("Review
     Committee" unless the event sets another), or "Track Convener".
@@ -19,17 +20,25 @@ their authors in which nobody but the committee learns who the reviewers are.
   - In a double-blind event (with Review Assignment installed), reviewers
     see the author only as "Author".
 - **Revisions after the deadline.** When a status allows it, the author gets
-  a "Submit revision" form for the title and content. It works even after
-  the Call for Abstracts' editing deadline, and Indico's own log records
-  what changed. The committee is emailed that the abstract is ready for
-  another look, and the outcomes list flags it.
+  a "Submit revision" form for the title, the content and any custom fields
+  the organisers chose. It works even after the Call for Abstracts' editing
+  deadline, and Indico's own log records what changed. The committee is
+  emailed that the abstract is ready for another look, and the outcomes
+  list flags it. With Review Assignment, the reviews written before go
+  stale and their reviewers are asked to look again.
 - **Outcomes list.** Every undecided abstract the user convenes, with its
   status and latest activity, filterable by track and status.
+- **Resend.** Each row of the outcomes list can send a notification again:
+  to the authors (the latest message or status), to the committee (the
+  latest reply or revision), or, with Review Assignment, a reminder to every
+  reviewer who still owes a review. Each shows when it was last resent, and
+  every resend is logged.
 - **Decisions.** Final decisions stay in Indico's own judgment step. A
   status is cleared automatically when an abstract is accepted, rejected
   or otherwise decided.
 
-Works alone, with Indico's own track reviewers. With the Review Assignment
+Works alone, with Indico's own track reviewers (who join a thread once they
+have reviewed). With the Review Assignment
 plugin installed, assigned reviewers take part too, keeping the same
 "Reviewer n" number they have on their review page.
 

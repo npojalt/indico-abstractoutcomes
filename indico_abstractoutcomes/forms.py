@@ -9,6 +9,7 @@ from wtforms.fields import BooleanField, SelectField, StringField, TextAreaField
 from wtforms.validators import DataRequired, Optional
 
 from indico.web.forms.base import IndicoForm
+from indico.web.forms.fields import IndicoSelectMultipleCheckboxField
 from indico.web.forms.widgets import SwitchWidget
 
 from indico_abstractoutcomes import _
@@ -22,9 +23,26 @@ class SettingsForm(IndicoForm):
                                                 'convener or organiser who writes in a discussion.'))
     reviewers_can_post = BooleanField(_('Reviewers can write in discussions'), widget=SwitchWidget(),
                                       description=_('They always appear to authors as "Reviewer 1", "Reviewer 2", '
-                                                    '... Reviewers can read the author-visible discussion either '
-                                                    'way.'))
+                                                    '... Either way a reviewer can read the author-visible '
+                                                    'discussion only once they have submitted their review.'))
     notify_committee = BooleanField(_('Email conveners about replies and revisions'), widget=SwitchWidget())
+    revisable_fields = IndicoSelectMultipleCheckboxField(_('Custom fields authors may revise'), coerce=int,
+                                                         description=_('A revision always covers the title and '
+                                                                       'content. Tick the custom abstract fields '
+                                                                       'authors may change too.'))
+
+
+def make_settings_form(event):
+    choices = [(f.id, f.title) for f in event.contribution_fields if f.is_active]
+
+    class _SettingsForm(SettingsForm):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.revisable_fields.choices = choices
+            if not choices:
+                del self.revisable_fields
+
+    return _SettingsForm
 
 
 class StatusForm(IndicoForm):
@@ -57,5 +75,19 @@ class RevisionForm(IndicoForm):
     title = StringField(_('Title'), [DataRequired()])
     description = TextAreaField(_('Content'), [DataRequired()], render_kw={'rows': 14},
                                 description=_('Markdown formatting is supported.'))
-    note = TextAreaField(_('Note to the committee'), render_kw={'rows': 4},
-                         description=_('Optional: what you changed, or answers to their questions.'))
+
+    @property
+    def custom_fields_data(self):
+        return {k: v for k, v in self.data.items() if k.startswith('custom_')}
+
+
+def make_revision_form(fields):
+    """The revision form: title, content, the revisable custom fields, then the note.
+
+    WTForms renders fields in the order they were created, hence building
+    the class here.
+    """
+    attrs = {f'custom_{field.id}': field.field.create_wtf_field() for field in fields}
+    attrs['note'] = TextAreaField(_('Note to the committee'), render_kw={'rows': 4},
+                                  description=_('Optional: what you changed, or answers to their questions.'))
+    return type('RevisionFormWithFields', (RevisionForm,), attrs)

@@ -1,6 +1,7 @@
 {% extends 'emails/base_i18n.txt' %}
 
 {% block subject -%}
+    {% if resent %}{% trans %}Reminder:{% endtrans %} {% endif -%}
     {% if message.kind.name == 'status_change' and message.status -%}
         {% trans id=abstract.friendly_id, status=message.status.author_title %}Abstract #{{ id }}: {{ status }}{% endtrans %}
     {%- else -%}

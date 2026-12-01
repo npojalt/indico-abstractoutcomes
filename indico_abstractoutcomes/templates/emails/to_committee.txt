@@ -1,6 +1,7 @@
 {% extends 'emails/base_i18n.txt' %}
 
 {% block subject -%}
+    {% if resent %}{% trans %}Reminder:{% endtrans %} {% endif -%}
     {% if message.kind.name == 'revision_submitted' -%}
         {% trans id=abstract.friendly_id %}Abstract #{{ id }} revised and ready for another look{% endtrans %}
     {%- else -%}

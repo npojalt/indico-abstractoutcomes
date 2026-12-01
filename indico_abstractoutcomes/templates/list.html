@@ -1,5 +1,5 @@
 {% extends 'events/display/conference/base.html' %}
-{% from 'abstractoutcomes:_macros.html' import status_tag %}
+{% from 'abstractoutcomes:_macros.html' import csrf, status_tag %}
 
 {% block title %}{% trans %}Abstract outcomes{% endtrans %}{% endblock %}
 
@@ -37,7 +37,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for abstract, outcome, last in rows %}
+                {% for abstract, outcome, last, options, resends in rows %}
                     <tr>
                         <td>{{ abstract.friendly_id }}</td>
                         <td><a href="{{ url_for_plugin('abstractoutcomes.discussion', abstract) }}">{{ abstract.title }}</a></td>
@@ -55,16 +55,44 @@
                             {% endif %}
                         </td>
                         <td>
-                            {% if last %}
-                                {{ last.created_dt|format_datetime('short') }}
-                                {% if last.role.name == 'author' %}<span class="i-tag warning">{% trans %}author wrote{% endtrans %}</span>{% endif %}
-                            {% else %}<span class="text-superfluous">—</span>{% endif %}
+                            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: .3em;">
+                                {% if last %}
+                                    <span>{{ last.created_dt|format_datetime('short') }}</span>
+                                    {% if last.role.name == 'author' %}<span class="i-tag warning">{% trans %}author wrote{% endtrans %}</span>{% endif %}
+                                {% else %}<span class="text-superfluous">—</span>{% endif %}
+                            </div>
+                            {% if options %}
+                                <details class="abstractoutcomes-resend" style="margin-top: .3em;">
+                                    <summary class="i-button icon-mail" style="display: inline-block;">{% trans %}Resend…{% endtrans %}</summary>
+                                    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: .3em; margin-top: .3em;">
+                                        {% for target, message in options.items() %}
+                                            <form method="post" action="{{ url_for_plugin('abstractoutcomes.resend', abstract) }}">
+                                                {{ csrf() }}
+                                                <input type="hidden" name="target" value="{{ target.name }}">
+                                                <input type="hidden" name="next" value="{{ request.full_path }}">
+                                                <button class="i-button" type="submit">
+                                                    {%- if target == ResendTarget.authors -%}
+                                                        {% trans %}To the authors: the latest message{% endtrans %}
+                                                    {%- elif target == ResendTarget.committee -%}
+                                                        {% if message.kind.name == 'revision_submitted' %}{% trans %}To the committee: the revision{% endtrans %}{% else %}{% trans %}To the committee: the latest reply{% endtrans %}{% endif %}
+                                                    {%- else -%}
+                                                        {% trans %}To the reviewers: a reminder{% endtrans %}
+                                                    {%- endif -%}
+                                                </button>
+                                                {% if resends[target] %}
+                                                    <span class="text-superfluous">{% trans date=resends[target].sent_dt|format_datetime('short') %}last resent {{ date }}{% endtrans %}</span>
+                                                {% endif %}
+                                            </form>
+                                        {% endfor %}
+                                    </div>
+                                </details>
+                            {% endif %}
                         </td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
     {% else %}
-        <div class="i-callout">{% trans %}No abstracts match.{% endtrans %}</div>
+        <div class="info-message-box"><div class="message-box-content"><span class="icon"></span><div class="message-text">{% trans %}No abstracts match.{% endtrans %}</div></div></div>
     {% endif %}
 {% endblock %}

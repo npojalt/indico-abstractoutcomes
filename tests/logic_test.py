@@ -8,7 +8,7 @@
 import pytest
 
 from indico.modules.events.abstracts.models.abstracts import Abstract, AbstractState
-from indico.modules.events.abstracts.models.reviews import AbstractAction
+from indico.modules.events.abstracts.models.reviews import AbstractAction, AbstractReview
 from indico.modules.events.abstracts.operations import judge_abstract
 from indico.modules.events.features.util import set_feature_enabled
 from indico.modules.events.models.events import EventType
@@ -51,23 +51,37 @@ def test_feature_seeds_minor_and_major(setup, dummy_event):
     assert len(active_statuses(dummy_event)) == 2
 
 
+def _review(abstract, user):
+    abstract.reviews.append(AbstractReview(user=user, track=next(iter(abstract.reviewed_for_tracks)),
+                                           proposed_action=AbstractAction.accept))
+
+
 def test_roles(setup):
     abstract, author, convener, reviewer, stranger = setup
     assert user_role(abstract, convener) == MessageRole.committee
+    # A reviewer joins the discussion only once they have written their
+    # review, so that it cannot sway them.
+    assert user_role(abstract, reviewer) is None
+    _review(abstract, reviewer)
     assert user_role(abstract, reviewer) == MessageRole.reviewer
     assert user_role(abstract, author) == MessageRole.author
     assert user_role(abstract, stranger) is None
 
 
 def test_assigned_reviewers_from_the_contract_count_as_reviewers(setup):
-    abstract, __, __, __, stranger = setup
+    abstract, __, __, reviewer, stranger = setup
 
     def _assigned(sender, **kwargs):
         return {stranger}
 
     contract.assigned_reviewers.connect(_assigned)
     try:
+        assert user_role(abstract, stranger) is None
+        _review(abstract, stranger)
+        _review(abstract, reviewer)
         assert user_role(abstract, stranger) == MessageRole.reviewer
+        # Reviewed, but no longer assigned (stepped aside, excluded): out.
+        assert user_role(abstract, reviewer) is None
     finally:
         contract.assigned_reviewers.disconnect(_assigned)
 

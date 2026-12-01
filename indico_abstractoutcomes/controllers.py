@@ -17,11 +17,12 @@ from indico.web.forms.base import FormDefaults
 
 from indico_abstractoutcomes import _, contract
 from indico_abstractoutcomes.access import can_see_list, discussed_abstracts
-from indico_abstractoutcomes.forms import MessageForm, RevisionForm, SetStatusForm, SettingsForm, StatusForm
+from indico_abstractoutcomes.forms import MessageForm, SetStatusForm, StatusForm, make_revision_form, make_settings_form
 from indico_abstractoutcomes.logic import (OutcomeError, active_statuses, blind_mode, can_post, can_submit_revision,
-                                           clear_status, display_name, post_message, set_status, submit_revision,
-                                           user_role, visible_messages)
-from indico_abstractoutcomes.models.outcomes import MessageKind, MessageRole, OutcomeStatus, ThreadMessage
+                                           clear_status, display_name, last_resends, post_message, resend,
+                                           resend_options, revisable_fields, set_status, submit_revision, user_role,
+                                           visible_messages)
+from indico_abstractoutcomes.models.outcomes import MessageKind, MessageRole, OutcomeStatus, ResendTarget, ThreadMessage
 from indico_abstractoutcomes.notifications import notify_authors, notify_committee
 from indico_abstractoutcomes.views import WPOutcomesDisplay, WPOutcomesMine, WPOutcomesSettings
 
@@ -70,10 +71,10 @@ class RHList(RHOutcomesBase):
                 continue
             last = (ThreadMessage.query.filter_by(abstract_id=abstract.id)
                     .order_by(ThreadMessage.created_dt.desc()).first())
-            rows.append((abstract, outcome, last))
+            rows.append((abstract, outcome, last, resend_options(abstract), last_resends(abstract)))
         return WPOutcomesDisplay.render_template('list.html', self.event, rows=rows,
                                                  statuses=active_statuses(self.event), track_id=track_id,
-                                                 status_id=status_id)
+                                                 status_id=status_id, ResendTarget=ResendTarget)
 
 
 class RHAbstractBase(RHOutcomesBase):
@@ -154,6 +155,25 @@ class RHSetStatus(RHAbstractBase):
         return self._back()
 
 
+class RHResend(RHAbstractBase):
+    """Send a notification again -- for messages that went astray."""
+
+    def _process_POST(self):
+        if self.role != MessageRole.committee:
+            raise Forbidden
+        try:
+            target = ResendTarget[request.form.get('target', '')]
+        except KeyError:
+            target = None
+        count = resend(self.abstract, target, session.user) if target else 0
+        if count:
+            flash(_('Sent again to {target} ({count} recipient(s)).').format(target=target.title.lower(),
+                                                                              count=count), 'success')
+        else:
+            flash(_('There was nothing to send.'), 'warning')
+        return redirect(request.form.get('next') or url_for_plugin('abstractoutcomes.list', self.event))
+
+
 class RHClearStatus(RHAbstractBase):
     def _process_POST(self):
         if self.role != MessageRole.committee:
@@ -170,10 +190,14 @@ class RHRevise(RHAbstractBase):
             raise Forbidden(_('This abstract is not open for a revision.'))
 
     def _process(self):
-        form = RevisionForm(obj=FormDefaults(title=self.abstract.title, description=str(self.abstract.description)))
+        fields = revisable_fields(self.event)
+        form_cls = make_revision_form(fields)
+        defaults = {f'custom_{fv.contribution_field_id}': fv.data for fv in self.abstract.field_values}
+        form = form_cls(obj=FormDefaults(title=self.abstract.title, description=str(self.abstract.description),
+                                         **defaults))
         if form.validate_on_submit():
             message = submit_revision(self.abstract, session.user, form.title.data, form.description.data,
-                                      form.note.data)
+                                      form.note.data, custom_fields_data=form.custom_fields_data)
             if _settings().get(self.event, 'notify_committee'):
                 notify_committee(message)
             flash(_('Your revision has been submitted. The committee has been told it is ready for another look.'),
@@ -194,7 +218,7 @@ class RHMine(RHOutcomesBase):
 class RHSettings(RHManageEventBase):
     def _process(self):
         settings = _settings()
-        form = SettingsForm(obj=FormDefaults(**settings.get_all(self.event)))
+        form = make_settings_form(self.event)(obj=FormDefaults(**settings.get_all(self.event)))
         if form.validate_on_submit():
             settings.set_multi(self.event, form.data)
             flash(_('Settings saved.'), 'success')

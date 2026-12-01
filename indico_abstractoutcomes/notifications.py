@@ -20,28 +20,36 @@ def author_emails(abstract):
     return emails
 
 
-def notify_authors(message):
-    """Tell the authors about a message or status they can see, naming the sender only by role."""
+def notify_authors(message, resent=False):
+    """Tell the authors about a message or status they can see, naming the sender only by role.
+
+    :return: how many people it went to.
+    """
     if message.committee_only:
-        return
+        return 0
     abstract = message.abstract
     recipients = author_emails(abstract) - {message.user.email}
     if not recipients:
-        return
+        return 0
     sender = display_name(message, None, MessageRole.author, blind_mode(abstract.event))
     tpl = get_template_module('abstractoutcomes:emails/to_author.txt', abstract=abstract, message=message,
-                              sender=sender)
+                              sender=sender, resent=resent)
     # BCC: co-authors need not learn each other's addresses from this mail.
     send_email(make_email(bcc_list=recipients, template=tpl), abstract.event, 'Abstract outcomes')
+    return len(recipients)
 
 
-def notify_committee(message):
-    """Tell the conveners (or abstract managers) that an author or reviewer wrote, or a revision arrived."""
+def notify_committee(message, resent=False):
+    """Tell the conveners (or abstract managers) that an author or reviewer wrote, or a revision arrived.
+
+    :return: how many people it went to.
+    """
     abstract = message.abstract
     recipients = {u.email for u in committee_for(abstract)} - {message.user.email}
     if not recipients:
-        return
+        return 0
     sender = display_name(message, None, MessageRole.committee, 'none')
     tpl = get_template_module('abstractoutcomes:emails/to_committee.txt', abstract=abstract, message=message,
-                              sender=sender)
+                              sender=sender, resent=resent)
     send_email(make_email(bcc_list=recipients, template=tpl), abstract.event, 'Abstract outcomes')
+    return len(recipients)

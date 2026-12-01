@@ -5,9 +5,9 @@
 {% block title %}{% trans %}Abstract outcomes{% endtrans %}{% endblock %}
 
 {% block content %}
-    <div class="i-callout" style="margin-bottom: 1em;">
+    <div class="info-message-box" style="margin-bottom: 1em;"><div class="message-box-content"><span class="icon"></span><div class="message-text">
         <a href="{{ url_for_plugin('abstractoutcomes.list', event) }}">{% trans %}Open the outcomes list{% endtrans %}</a>
-    </div>
+    </div></div></div>
 
     <h3>{% trans %}Statuses{% endtrans %}</h3>
     <p class="text-superfluous">{% trans %}Interim outcomes the committee can give an abstract before deciding it. Accept and reject stay in Indico's own judgment step.{% endtrans %}</p>

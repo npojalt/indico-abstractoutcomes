@@ -56,6 +56,8 @@ class AbstractOutcomesPlugin(IndicoPlugin):
         'committee_label': '',
         'reviewers_can_post': False,
         'notify_committee': True,
+        #: Ids of the custom abstract fields authors may change in a revision.
+        'revisable_fields': [],
     }
 
     def init(self):

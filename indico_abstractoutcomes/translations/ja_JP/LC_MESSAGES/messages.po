@@ -1,0 +1,548 @@
+# Japanese (Japan) translations for indico-plugin-abstractoutcomes.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the
+# indico-plugin-abstractoutcomes project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: indico-plugin-abstractoutcomes 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-01 05:49+0000\n"
+"PO-Revision-Date: 2026-12-01 05:49+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja_JP\n"
+"Language-Team: ja_JP <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Write a message first."
+msgstr "先にメッセージを書いてください。"
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Message posted."
+msgstr "メッセージを投稿しました。"
+
+#: indico_abstractoutcomes/controllers.py
+#, python-brace-format
+msgid "Status set to \"{}\". The authors have been told."
+msgstr "ステータスを「{}」に設定し、著者に通知しました。"
+
+#: indico_abstractoutcomes/controllers.py
+#, python-brace-format
+msgid "Sent again to {target} ({count} recipient(s))."
+msgstr "{target}に再送信しました（{count} 名）。"
+
+#: indico_abstractoutcomes/controllers.py
+msgid "There was nothing to send."
+msgstr "送信するものはありませんでした。"
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Status cleared."
+msgstr "ステータスを解除しました。"
+
+#: indico_abstractoutcomes/controllers.py indico_abstractoutcomes/logic.py
+msgid "This abstract is not open for a revision."
+msgstr "このアブストラクトは改訂を受け付けていません。"
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Your revision has been submitted. The committee has been told it is ready for another look."
+msgstr "改訂版を提出しました。委員会に再確認の準備ができたことを通知しました。"
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Status saved."
+msgstr "ステータスを保存しました。"
+
+#: indico_abstractoutcomes/controllers.py
+#, python-brace-format
+msgid "Status \"{}\" removed."
+msgstr "ステータス「{}」を削除しました。"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Committee name shown to authors"
+msgstr "著者に表示する委員会名"
+
+#: indico_abstractoutcomes/forms.py indico_abstractoutcomes/logic.py
+msgid "Review Committee"
+msgstr "審査委員会"
+
+#: indico_abstractoutcomes/forms.py
+msgid ""
+"What authors and reviewers see instead of the name of a convener or organiser who writes in a "
+"discussion."
+msgstr "議論に書き込んだ世話人や主催者の名前の代わりに、著者と審査員に表示される名前です。"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Reviewers can write in discussions"
+msgstr "審査員が議論に書き込めるようにする"
+
+#: indico_abstractoutcomes/forms.py
+msgid ""
+"They always appear to authors as \"Reviewer 1\", \"Reviewer 2\", ... Either way a reviewer can "
+"read the author-visible discussion only once they have submitted their review."
+msgstr "著者には常に「審査員 1」「審査員 2」…として表示されます。いずれの場合も、審査員が著者向けの議論を読めるのは自分の審査を提出した後だけです。"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Email conveners about replies and revisions"
+msgstr "返信と改訂を世話人にメールで知らせる"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Custom fields authors may revise"
+msgstr "著者が改訂できるカスタムフィールド"
+
+#: indico_abstractoutcomes/forms.py
+msgid ""
+"A revision always covers the title and content. Tick the custom abstract fields authors may "
+"change too."
+msgstr "改訂では常にタイトルと本文を変更できます。著者に変更を認めるカスタムフィールドも選択してください。"
+
+#: indico_abstractoutcomes/forms.py indico_abstractoutcomes/templates/settings.html
+msgid "Name"
+msgstr "名前"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Name shown to the author"
+msgstr "著者に表示する名前"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Leave empty to show the same name."
+msgstr "空欄の場合は同じ名前を表示します。"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Author may submit a revision"
+msgstr "著者が改訂版を提出できる"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Colour"
+msgstr "色"
+
+#: indico_abstractoutcomes/forms.py indico_abstractoutcomes/models/outcomes.py
+msgid "Message"
+msgstr "メッセージ"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Committee only"
+msgstr "委員会のみ"
+
+#: indico_abstractoutcomes/forms.py
+msgid "A note for the other conveners and organisers. Authors and reviewers never see it."
+msgstr "他の世話人と主催者へのメモです。著者と審査員には表示されません。"
+
+#: indico_abstractoutcomes/forms.py indico_abstractoutcomes/templates/list.html
+#: indico_abstractoutcomes/templates/mine.html
+msgid "Status"
+msgstr "ステータス"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Message to the author"
+msgstr "著者へのメッセージ"
+
+#: indico_abstractoutcomes/forms.py
+msgid "What should change? The author sees this, signed with the committee name."
+msgstr "何を変更すべきですか？著者には委員会名の署名付きで表示されます。"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Title"
+msgstr "タイトル"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Content"
+msgstr "本文"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Markdown formatting is supported."
+msgstr "Markdown 形式で書けます。"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Note to the committee"
+msgstr "委員会へのメモ"
+
+#: indico_abstractoutcomes/forms.py
+msgid "Optional: what you changed, or answers to their questions."
+msgstr "任意：変更した点や、質問への回答。"
+
+#: indico_abstractoutcomes/logic.py
+msgid "Minor revisions requested"
+msgstr "小改訂を依頼"
+
+#: indico_abstractoutcomes/logic.py
+msgid "Major revisions requested"
+msgstr "大改訂を依頼"
+
+#: indico_abstractoutcomes/logic.py
+msgid "You"
+msgstr "あなた"
+
+#: indico_abstractoutcomes/logic.py
+msgid "Track Convener"
+msgstr "トラック世話人"
+
+#: indico_abstractoutcomes/logic.py
+#, python-brace-format
+msgid "Reviewer {}"
+msgstr "審査員 {}"
+
+#: indico_abstractoutcomes/logic.py indico_abstractoutcomes/models/outcomes.py
+msgid "Author"
+msgstr "著者"
+
+#: indico_abstractoutcomes/logic.py
+msgid "Only an abstract still awaiting a decision can be given a status."
+msgstr "ステータスを設定できるのは、まだ判定待ちのアブストラクトだけです。"
+
+#: indico_abstractoutcomes/logic.py
+msgid "That status does not belong to this event."
+msgstr "そのステータスはこのイベントのものではありません。"
+
+#: indico_abstractoutcomes/plugin.py indico_abstractoutcomes/templates/list.html
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Abstract outcomes"
+msgstr "アブストラクトの結果"
+
+#: indico_abstractoutcomes/plugin.py indico_abstractoutcomes/templates/mine.html
+msgid "My abstract discussions"
+msgstr "自分のアブストラクトの議論"
+
+#: indico_abstractoutcomes/plugin.py
+msgid "Abstract outcomes & discussion"
+msgstr "アブストラクトの結果と議論"
+
+#: indico_abstractoutcomes/plugin.py
+msgid ""
+"Ask authors for minor or major revisions, define your own interim statuses, and discuss abstracts"
+" with their authors without revealing who reviewed them."
+msgstr "著者に小改訂・大改訂を依頼し、独自の暫定ステータスを定義し、審査員を明かさずに著者とアブストラクトについて議論します。"
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Committee"
+msgstr "委員会"
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Reviewer"
+msgstr "審査員"
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Status change"
+msgstr "ステータスの変更"
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Revision submitted"
+msgstr "改訂版提出済み"
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Authors"
+msgstr "著者"
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Reviewers"
+msgstr "審査員"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Status:"
+msgstr "ステータス："
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Revised — ready for another look"
+msgstr "改訂済み — 再確認待ち"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Revision submitted — waiting for the committee."
+msgstr "改訂版を提出しました — 委員会の確認待ちです。"
+
+#: indico_abstractoutcomes/templates/discussion.html
+#, python-format
+msgid "Waitlisted #%(rank)s in %(track)s"
+msgstr "%(track)s の補欠 %(rank)s 番"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Abstract page"
+msgstr "アブストラクトのページ"
+
+#: indico_abstractoutcomes/templates/discussion.html indico_abstractoutcomes/templates/revise.html
+msgid "Submit revision"
+msgstr "改訂版を提出"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "The abstract"
+msgstr "アブストラクト"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Set the outcome"
+msgstr "結果を設定"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Set status and tell the author"
+msgstr "ステータスを設定して著者に知らせる"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Clear status"
+msgstr "ステータスを解除"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid ""
+"Accept and reject in Indico's own judgment step, on the abstract page. A status set here is "
+"cleared automatically when the abstract is decided."
+msgstr "採択・却下は、アブストラクトのページにある Indico 本体の判定で行います。ここで設定したステータスは、アブストラクトの判定時に自動的に解除されます。"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Discussion"
+msgstr "議論"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "No messages yet."
+msgstr "まだメッセージはありません。"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "committee only"
+msgstr "委員会のみ"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Set the status to"
+msgstr "ステータスを次に設定："
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Cleared the status."
+msgstr "ステータスを解除しました。"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Submitted a revision"
+msgstr "改訂版を提出しました"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Post"
+msgstr "投稿"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "The authors see you as \"Reviewer\" with a number, never by name."
+msgstr "著者には、あなたは名前ではなく番号付きの「審査員」として表示されます。"
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Authors see your messages signed with the committee's name, not yours."
+msgstr "著者には、あなたのメッセージはあなたの名前ではなく委員会名で表示されます。"
+
+#: indico_abstractoutcomes/templates/edit_status.html
+msgid "New status"
+msgstr "新しいステータス"
+
+#: indico_abstractoutcomes/templates/edit_status.html indico_abstractoutcomes/templates/settings.html
+msgid "Save"
+msgstr "保存"
+
+#: indico_abstractoutcomes/templates/edit_status.html indico_abstractoutcomes/templates/revise.html
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Track"
+msgstr "トラック"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "All my tracks"
+msgstr "自分のすべてのトラック"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Any"
+msgstr "すべて"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "No status"
+msgstr "ステータスなし"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Filter"
+msgstr "絞り込み"
+
+#: indico_abstractoutcomes/templates/list.html indico_abstractoutcomes/templates/mine.html
+msgid "Abstract"
+msgstr "アブストラクト"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Tracks"
+msgstr "トラック"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Last activity"
+msgstr "最終更新"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "The author submitted a revision"
+msgstr "著者が改訂版を提出しました"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Revised — your turn"
+msgstr "改訂済み — 確認をお願いします"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Under review"
+msgstr "審査中"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "author wrote"
+msgstr "著者が書き込み"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Resend…"
+msgstr "再送信…"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "To the authors: the latest message"
+msgstr "著者へ：最新のメッセージ"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "To the committee: the revision"
+msgstr "委員会へ：改訂版"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "To the committee: the latest reply"
+msgstr "委員会へ：最新の返信"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "To the reviewers: a reminder"
+msgstr "審査員へ：督促"
+
+#: indico_abstractoutcomes/templates/list.html
+#, python-format
+msgid "last resent %(date)s"
+msgstr "最終再送信 %(date)s"
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "No abstracts match."
+msgstr "該当するアブストラクトはありません。"
+
+#: indico_abstractoutcomes/templates/mine.html
+msgid "None of your abstracts has a discussion yet."
+msgstr "あなたのアブストラクトにはまだ議論がありません。"
+
+#: indico_abstractoutcomes/templates/revise.html
+msgid "Submit a revision"
+msgstr "改訂版を提出する"
+
+#: indico_abstractoutcomes/templates/revise.html
+#, python-format
+msgid ""
+"The committee has asked for a revision (%(status)s). Edit your abstract below; the committee is "
+"told as soon as you submit."
+msgstr "委員会から改訂の依頼がありました（%(status)s）。下でアブストラクトを編集してください。提出するとすぐに委員会に通知されます。"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Open the outcomes list"
+msgstr "結果一覧を開く"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Statuses"
+msgstr "ステータス"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid ""
+"Interim outcomes the committee can give an abstract before deciding it. Accept and reject stay in"
+" Indico's own judgment step."
+msgstr "委員会が判定前にアブストラクトに付けられる暫定的な結果です。採択と却下は Indico 本体の判定で行います。"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Shown to the author as"
+msgstr "著者への表示名"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Revision allowed"
+msgstr "改訂可"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Edit"
+msgstr "編集"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Remove status"
+msgstr "ステータスを削除"
+
+#: indico_abstractoutcomes/templates/settings.html
+#, python-format
+msgid "Remove the status “%(name)s”? Abstracts that have it keep it until changed."
+msgstr "ステータス「%(name)s」を削除しますか？このステータスが付いているアブストラクトは、変更されるまでそのまま残ります。"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Remove"
+msgstr "削除"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "No statuses."
+msgstr "ステータスはありません。"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Add status"
+msgstr "ステータスを追加"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Discussion settings"
+msgstr "議論の設定"
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+msgid "Reminder:"
+msgstr "再送："
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+#, python-format
+msgid "Abstract #%(id)s: %(status)s"
+msgstr "アブストラクト #%(id)s：%(status)s"
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+#, python-format
+msgid "New message about your abstract #%(id)s"
+msgstr "アブストラクト #%(id)s に新しいメッセージがあります"
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+msgid "Dear author,"
+msgstr "著者各位"
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+#, python-format
+msgid "About your abstract \"%(title)s\" submitted to %(event)s:"
+msgstr "%(event)s に投稿されたアブストラクト「%(title)s」について："
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+#, python-format
+msgid "Status: %(status)s"
+msgstr "ステータス：%(status)s"
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+msgid "You can submit a revised version from the discussion page."
+msgstr "議論のページから改訂版を提出できます。"
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+msgid "Read the discussion and reply here:"
+msgstr "議論の確認と返信はこちらから："
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+#, python-format
+msgid "Abstract #%(id)s revised and ready for another look"
+msgstr "アブストラクト #%(id)s が改訂され、再確認待ちです"
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+#, python-format
+msgid "New message on abstract #%(id)s"
+msgstr "アブストラクト #%(id)s に新しいメッセージがあります"
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+msgid "Dear convener,"
+msgstr "世話人各位"
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+#, python-format
+msgid ""
+"The authors of abstract #%(id)s \"%(title)s\" have submitted a revision. It is ready for another "
+"look."
+msgstr "アブストラクト #%(id)s「%(title)s」の著者が改訂版を提出しました。再確認をお願いします。"
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+#, python-format
+msgid "%(name)s wrote on abstract #%(id)s \"%(title)s\"."
+msgstr "%(name)s がアブストラクト #%(id)s「%(title)s」に書き込みました。"
+

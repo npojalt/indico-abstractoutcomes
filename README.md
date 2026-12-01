@@ -44,17 +44,35 @@ plugin installed, assigned reviewers take part too, keeping the same
 
 ## Use
 
-1. Install, enable `abstractoutcomes` in `PLUGINS`, and run
-   `indico db --plugin abstractoutcomes upgrade`.
+1. Install the wheel from the latest
+   [release](../../releases) into the site's virtualenv (the release notes
+   give the exact command), enable `abstractoutcomes` in `PLUGINS`, run
+   `indico db --plugin abstractoutcomes upgrade`, and restart Indico.
 2. In a conference, switch on **Abstract outcomes & discussion** under
    *Features*.
 3. Edit statuses and discussion settings under *Workflows > Abstract
    outcomes*. Conveners use the "Abstract outcomes" menu entry. Authors get
    "My abstract discussions" and links in their emails.
 
+## Languages
+
+English and Japanese. Each email goes out in its recipient's language (their
+Indico setting, else the server default), not the language of whoever
+triggered it.
+
 ## Development
 
     pytest tests   # with INDICO_TEST_DATABASE_URI set
+
+After changing user-facing strings, from an Indico checkout:
+
+    indico i18n extract plugin --python <repo>
+    indico i18n update plugin --python <repo>
+
+then translate the new entries in
+`indico_abstractoutcomes/translations/ja_JP/LC_MESSAGES/messages.po`. Releases compile
+the catalogues into the wheel (`.github/workflows/release.yml`); tag
+`v<version>` to publish one.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-01)
 
 - First version. See README.md for what it does.
 - Resend from the outcomes list: to the authors, to the committee, or (with
@@ -10,3 +10,6 @@
   earlier reviews stale when Review Assignment is installed.
 - A reviewer reads an abstract's thread only after submitting their own
   review of it.
+- Japanese translation. Emails are sent in each recipient's language.
+- Release workflow: tagging `v<version>` publishes the wheel, with compiled
+  translations, on the GitHub release.

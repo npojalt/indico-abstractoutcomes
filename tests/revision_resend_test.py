@@ -119,3 +119,26 @@ def test_reviewer_reminders_go_through_the_contract(setup, dummy_event, no_mail)
         contract.review_status.disconnect(_status)
         contract.remind_reviewers.disconnect(_remind)
     assert ResendLog.query.filter_by(abstract=abstract, target=ResendTarget.reviewers).one().recipients == 2
+
+
+def test_committee_email_is_sent_once_per_language(setup, create_user, monkeypatch, no_mail):
+    from indico_abstractoutcomes import notifications
+    abstract, author, __, __, __ = setup
+    track = next(iter(abstract.reviewed_for_tracks))
+    second = create_user(402, first_name='Kenji', last_name='Sato', email='kenji@example.com')
+    second.settings.set('lang', 'ja_JP')
+    abstract.event.update_principal(second, add_permissions={'track_convener'})
+    track.update_principal(second, add_permissions={'convene'})
+    locales = []
+    real_force_locale = notifications.force_locale
+
+    def _spy(locale, **kwargs):
+        locales.append(locale)
+        return real_force_locale(locale, **kwargs)
+
+    monkeypatch.setattr(notifications, 'force_locale', _spy)
+    message = post_message(abstract, author, MessageRole.author, 'A question.')
+    assert notifications.notify_committee(message) == 2
+    # Each language gets its own email, rendered in that language, and nobody gets two.
+    assert sorted(locales, key=str) == sorted([None, 'ja_JP'], key=str)
+    assert sorted(sorted(email['bcc']) for email in no_mail) == [['convener@example.com'], ['kenji@example.com']]

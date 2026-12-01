@@ -1,0 +1,538 @@
+# Translations template for indico-plugin-abstractoutcomes.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the indico-plugin-abstractoutcomes project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: indico-plugin-abstractoutcomes 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-01 05:49+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Write a message first."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Message posted."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py
+#, python-brace-format
+msgid "Status set to \"{}\". The authors have been told."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py
+#, python-brace-format
+msgid "Sent again to {target} ({count} recipient(s))."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py
+msgid "There was nothing to send."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Status cleared."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py indico_abstractoutcomes/logic.py
+msgid "This abstract is not open for a revision."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Your revision has been submitted. The committee has been told it is ready for another look."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Settings saved."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py
+msgid "Status saved."
+msgstr ""
+
+#: indico_abstractoutcomes/controllers.py
+#, python-brace-format
+msgid "Status \"{}\" removed."
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Committee name shown to authors"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py indico_abstractoutcomes/logic.py
+msgid "Review Committee"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "What authors and reviewers see instead of the name of a convener or organiser who writes in a discussion."
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Reviewers can write in discussions"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid ""
+"They always appear to authors as \"Reviewer 1\", \"Reviewer 2\", ... Either way a reviewer can read the author-"
+"visible discussion only once they have submitted their review."
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Email conveners about replies and revisions"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Custom fields authors may revise"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "A revision always covers the title and content. Tick the custom abstract fields authors may change too."
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py indico_abstractoutcomes/templates/settings.html
+msgid "Name"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Name shown to the author"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Leave empty to show the same name."
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Author may submit a revision"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Colour"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py indico_abstractoutcomes/models/outcomes.py
+msgid "Message"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Committee only"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "A note for the other conveners and organisers. Authors and reviewers never see it."
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py indico_abstractoutcomes/templates/list.html indico_abstractoutcomes/templates/mine.html
+msgid "Status"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Message to the author"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "What should change? The author sees this, signed with the committee name."
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Title"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Content"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Markdown formatting is supported."
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Note to the committee"
+msgstr ""
+
+#: indico_abstractoutcomes/forms.py
+msgid "Optional: what you changed, or answers to their questions."
+msgstr ""
+
+#: indico_abstractoutcomes/logic.py
+msgid "Minor revisions requested"
+msgstr ""
+
+#: indico_abstractoutcomes/logic.py
+msgid "Major revisions requested"
+msgstr ""
+
+#: indico_abstractoutcomes/logic.py
+msgid "You"
+msgstr ""
+
+#: indico_abstractoutcomes/logic.py
+msgid "Track Convener"
+msgstr ""
+
+#: indico_abstractoutcomes/logic.py
+#, python-brace-format
+msgid "Reviewer {}"
+msgstr ""
+
+#: indico_abstractoutcomes/logic.py indico_abstractoutcomes/models/outcomes.py
+msgid "Author"
+msgstr ""
+
+#: indico_abstractoutcomes/logic.py
+msgid "Only an abstract still awaiting a decision can be given a status."
+msgstr ""
+
+#: indico_abstractoutcomes/logic.py
+msgid "That status does not belong to this event."
+msgstr ""
+
+#: indico_abstractoutcomes/plugin.py indico_abstractoutcomes/templates/list.html
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Abstract outcomes"
+msgstr ""
+
+#: indico_abstractoutcomes/plugin.py indico_abstractoutcomes/templates/mine.html
+msgid "My abstract discussions"
+msgstr ""
+
+#: indico_abstractoutcomes/plugin.py
+msgid "Abstract outcomes & discussion"
+msgstr ""
+
+#: indico_abstractoutcomes/plugin.py
+msgid ""
+"Ask authors for minor or major revisions, define your own interim statuses, and discuss abstracts with their authors "
+"without revealing who reviewed them."
+msgstr ""
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Committee"
+msgstr ""
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Reviewer"
+msgstr ""
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Status change"
+msgstr ""
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Revision submitted"
+msgstr ""
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Authors"
+msgstr ""
+
+#: indico_abstractoutcomes/models/outcomes.py
+msgid "Reviewers"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Status:"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Revised — ready for another look"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Revision submitted — waiting for the committee."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+#, python-format
+msgid "Waitlisted #%(rank)s in %(track)s"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Abstract page"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html indico_abstractoutcomes/templates/revise.html
+msgid "Submit revision"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "The abstract"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Set the outcome"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Set status and tell the author"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Clear status"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid ""
+"Accept and reject in Indico's own judgment step, on the abstract page. A status set here is cleared automatically "
+"when the abstract is decided."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Discussion"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "No messages yet."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "committee only"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Set the status to"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Cleared the status."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Submitted a revision"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Post"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "The authors see you as \"Reviewer\" with a number, never by name."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/discussion.html
+msgid "Authors see your messages signed with the committee's name, not yours."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/edit_status.html
+msgid "New status"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/edit_status.html indico_abstractoutcomes/templates/settings.html
+msgid "Save"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/edit_status.html indico_abstractoutcomes/templates/revise.html
+msgid "Cancel"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Track"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "All my tracks"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Any"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "No status"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Filter"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html indico_abstractoutcomes/templates/mine.html
+msgid "Abstract"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Tracks"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Last activity"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "The author submitted a revision"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Revised — your turn"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Under review"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "author wrote"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "Resend…"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "To the authors: the latest message"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "To the committee: the revision"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "To the committee: the latest reply"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "To the reviewers: a reminder"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+#, python-format
+msgid "last resent %(date)s"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/list.html
+msgid "No abstracts match."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/mine.html
+msgid "None of your abstracts has a discussion yet."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/revise.html
+msgid "Submit a revision"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/revise.html
+#, python-format
+msgid ""
+"The committee has asked for a revision (%(status)s). Edit your abstract below; the committee is told as soon as you "
+"submit."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Open the outcomes list"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Statuses"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid ""
+"Interim outcomes the committee can give an abstract before deciding it. Accept and reject stay in Indico's own "
+"judgment step."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Shown to the author as"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Revision allowed"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Edit"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Remove status"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+#, python-format
+msgid "Remove the status “%(name)s”? Abstracts that have it keep it until changed."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Remove"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "No statuses."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Add status"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Discussion settings"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt indico_abstractoutcomes/templates/emails/to_committee.txt
+msgid "Reminder:"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+#, python-format
+msgid "Abstract #%(id)s: %(status)s"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+#, python-format
+msgid "New message about your abstract #%(id)s"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+msgid "Dear author,"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+#, python-format
+msgid "About your abstract \"%(title)s\" submitted to %(event)s:"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+#, python-format
+msgid "Status: %(status)s"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+msgid "You can submit a revised version from the discussion page."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_author.txt
+msgid "Read the discussion and reply here:"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+#, python-format
+msgid "Abstract #%(id)s revised and ready for another look"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+#, python-format
+msgid "New message on abstract #%(id)s"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+msgid "Dear convener,"
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+#, python-format
+msgid "The authors of abstract #%(id)s \"%(title)s\" have submitted a revision. It is ready for another look."
+msgstr ""
+
+#: indico_abstractoutcomes/templates/emails/to_committee.txt
+#, python-format
+msgid "%(name)s wrote on abstract #%(id)s \"%(title)s\"."
+msgstr ""
+

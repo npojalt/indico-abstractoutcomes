@@ -216,6 +216,9 @@ class RHMine(RHOutcomesBase):
 
 
 class RHSettings(RHManageEventBase):
+    # The menu entry is offered to abstract managers too, not only full managers.
+    PERMISSION = 'abstracts'
+
     def _process(self):
         settings = _settings()
         form = make_settings_form(self.event)(obj=FormDefaults(**settings.get_all(self.event)))
@@ -228,6 +231,9 @@ class RHSettings(RHManageEventBase):
 
 
 class RHStatusEdit(RHManageEventBase):
+    # The menu entry is offered to abstract managers too, not only full managers.
+    PERMISSION = 'abstracts'
+
     normalize_url_spec = {'locators': {lambda self: self.event}, 'preserved_args': {'status_id'}}
 
     def _process_args(self):

@@ -51,8 +51,9 @@ plugin installed, assigned reviewers take part too, keeping the same
 2. In a conference, switch on **Abstract outcomes & discussion** under
    *Features*.
 3. Edit statuses and discussion settings under *Workflows > Abstract
-   outcomes*. Conveners use the "Abstract outcomes" menu entry. Authors get
-   "My abstract discussions" and links in their emails.
+   outcomes*. Event managers and anyone with the abstracts management
+   permission can edit them. Conveners use the "Abstract outcomes" menu
+   entry. Authors get "My abstract discussions" and links in their emails.
 
 ## Languages
 

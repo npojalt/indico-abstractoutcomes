@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-03)
 
 - Statuses can have a message template. Picking the status on an abstract
   fills the message to the author in from it, with placeholders replaced --

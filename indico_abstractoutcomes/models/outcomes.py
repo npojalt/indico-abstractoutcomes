@@ -47,6 +47,9 @@ class OutcomeStatus(db.Model):
     #: Whether an author whose abstract has this status may submit a revision.
     allows_revision = db.Column(db.Boolean, nullable=False, default=True)
     color = db.Column(db.String, nullable=False, default='warning')
+    #: The message to the author the committee starts from when setting this
+    #: status, with ``{placeholders}`` (see `placeholders.py`). Empty for none.
+    message_template = db.Column(db.Text, nullable=False, default='', server_default='')
     position = db.Column(db.Integer, nullable=False, default=0)
     is_deleted = db.Column(db.Boolean, nullable=False, default=False)
 

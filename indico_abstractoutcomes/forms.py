@@ -5,15 +5,18 @@
 # it and/or modify it under the terms of the MIT License;
 # see the LICENSE file for more details.
 
+from markupsafe import Markup
 from wtforms.fields import BooleanField, SelectField, StringField, TextAreaField
 from wtforms.validators import DataRequired, Optional
 
+from indico.util.placeholders import render_placeholder_info
 from indico.web.forms.base import IndicoForm
 from indico.web.forms.fields import IndicoSelectMultipleCheckboxField
 from indico.web.forms.widgets import SwitchWidget
 
 from indico_abstractoutcomes import _
 from indico_abstractoutcomes.models.outcomes import STATUS_COLORS
+from indico_abstractoutcomes.placeholders import CONTEXT
 
 
 class SettingsForm(IndicoForm):
@@ -51,6 +54,15 @@ class StatusForm(IndicoForm):
                                description=_('Leave empty to show the same name.'))
     allows_revision = BooleanField(_('Author may submit a revision'), widget=SwitchWidget(), default=True)
     color = SelectField(_('Colour'), choices=[(c, c) for c in STATUS_COLORS])
+    message_template = TextAreaField(_('Message template'), render_kw={'rows': 12})
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        info = render_placeholder_info(CONTEXT)
+        self.message_template.description = Markup('<p>{}</p>{}').format(
+            _('What the message to the author starts as when a convener picks this status. They see it with '
+              'everything filled in and can change it before sending. Leave empty to start from a blank box.'),
+            info)
 
 
 class MessageForm(IndicoForm):
@@ -62,9 +74,11 @@ class MessageForm(IndicoForm):
 
 class SetStatusForm(IndicoForm):
     status_id = SelectField(_('Status'), [DataRequired()], coerce=int)
-    body = TextAreaField(_('Message to the author'), render_kw={'rows': 5},
+    body = TextAreaField(_('Message to the author'),
+                         render_kw={'rows': 14, 'style': 'width: 100%; box-sizing: border-box;'},
                          description=_('What should change? The author sees this, signed with the committee '
-                                       'name.'))
+                                       'name. A status with a message template fills this box in when you '
+                                       'pick it.'))
 
     def __init__(self, *args, statuses, **kwargs):
         super().__init__(*args, **kwargs)

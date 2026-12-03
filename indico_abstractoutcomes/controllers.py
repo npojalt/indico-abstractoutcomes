@@ -24,6 +24,7 @@ from indico_abstractoutcomes.logic import (OutcomeError, active_statuses, blind_
                                            visible_messages)
 from indico_abstractoutcomes.models.outcomes import MessageKind, MessageRole, OutcomeStatus, ResendTarget, ThreadMessage
 from indico_abstractoutcomes.notifications import notify_authors, notify_committee
+from indico_abstractoutcomes.placeholders import render_status_message
 from indico_abstractoutcomes.views import WPOutcomesDisplay, WPOutcomesMine, WPOutcomesSettings
 
 
@@ -103,16 +104,19 @@ class RHDiscussion(RHAbstractBase):
                     for m in visible_messages(self.abstract, self.role)]
         statuses = active_statuses(self.event)
         status_form = None
+        status_messages = {}
         if self.role == MessageRole.committee and statuses and self.abstract.state == AbstractState.submitted:
             outcome = self.abstract.abstractoutcomes_outcome
             status_form = SetStatusForm(statuses=statuses, formdata=None,
                                         obj=FormDefaults(status_id=outcome.status_id if outcome else None))
+            status_messages = {s.id: render_status_message(s, self.abstract) for s in statuses}
         message_form = MessageForm(formdata=None) if can_post(self.abstract, self.role) else None
         if message_form and self.role != MessageRole.committee:
             del message_form.committee_only
         return WPOutcomesDisplay.render_template(
             'discussion.html', self.event, abstract=self.abstract, role=self.role, messages=messages,
             outcome=self.abstract.abstractoutcomes_outcome, status_form=status_form, message_form=message_form,
+            status_messages=status_messages,
             can_revise=can_submit_revision(self.abstract, session.user), MessageRole=MessageRole,
             MessageKind=MessageKind, waitlist=contract.first_value(contract.waitlist_rank, self.abstract))
 
@@ -252,6 +256,7 @@ class RHStatusEdit(RHManageEventBase):
                 db.session.add(status)
             form.populate_obj(status)
             status.author_title = status.author_title or status.title
+            status.message_template = (status.message_template or '').replace('\r\n', '\n').strip()
             db.session.flush()
             flash(_('Status saved.'), 'success')
             return redirect(url_for_plugin('abstractoutcomes.settings', self.event))

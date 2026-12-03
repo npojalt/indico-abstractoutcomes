@@ -6,7 +6,15 @@ their authors in which nobody but the committee learns who the reviewers are.
 - **Statuses.** Conveners can give an abstract *Minor revisions requested*,
   *Major revisions requested*, or any status the organisers define. Each
   status has its own wording for the author, and a setting for whether the
-  author may submit a revision while it is set.
+  author may submit a revision while it is set, and can have a **message
+  template**. When a convener picks the status, the message to the author
+  -- now a large box -- is filled in from it, ready to edit before sending.
+  Templates take placeholders like Indico's own abstract emails:
+  `{abstract_title}`, `{track}`, `{status}`, `{committee_name}`,
+  `{discussion_url}` and `{reviewer_comments}`, which inserts each
+  reviewer's comment headed "Reviewer 1", "Reviewer 2", ... and never a
+  name. With Review Assignment, only the reviews that still count are
+  quoted, without their recommendation line.
 - **Discussion thread on each abstract.** Conveners and organisers, the
   authors and, if the organisers allow it, the reviewers can write. A
   reviewer can read the thread only once they have submitted their own
@@ -41,6 +49,19 @@ Works alone, with Indico's own track reviewers (who join a thread once they
 have reviewed). With the Review Assignment
 plugin installed, assigned reviewers take part too, keeping the same
 "Reviewer n" number they have on their review page.
+
+## Who can use it
+
+- **The outcomes list and discussions**: event managers and anyone given the
+  *Abstracts* permission (under *Protection*), for every track; and track
+  conveners, for the tracks they convene. Conveners are set in the
+  Call for Abstracts management page, under Reviewing, with the *Roles*
+  button -- per track, or for all tracks.
+- **The settings and statuses**: event managers and anyone with the
+  *Abstracts* permission. That permission covers the Call for Abstracts
+  only, so a review convener can be given it without the rest of the event.
+- Either can be given to a person, or to an event role so that everyone in
+  it gets it. The settings page lists the same.
 
 ## Use
 

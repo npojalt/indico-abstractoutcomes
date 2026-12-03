@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indico-plugin-abstractoutcomes 0.1.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-01 05:49+0000\n"
+"POT-Creation-Date: 2026-12-03 01:51+0000\n"
 "PO-Revision-Date: 2026-12-01 05:49+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja_JP\n"
@@ -124,6 +124,16 @@ msgstr "著者が改訂版を提出できる"
 msgid "Colour"
 msgstr "色"
 
+#: indico_abstractoutcomes/forms.py
+msgid "Message template"
+msgstr "メッセージのテンプレート"
+
+#: indico_abstractoutcomes/forms.py
+msgid ""
+"What the message to the author starts as when a convener picks this status. They see it with "
+"everything filled in and can change it before sending. Leave empty to start from a blank box."
+msgstr "世話人がこのステータスを選んだときに、著者へのメッセージの初期文面になります。すべて置き換えられた状態で表示され、送信前に変更できます。空欄の場合は空のボックスから始まります。"
+
 #: indico_abstractoutcomes/forms.py indico_abstractoutcomes/models/outcomes.py
 msgid "Message"
 msgstr "メッセージ"
@@ -146,8 +156,10 @@ msgid "Message to the author"
 msgstr "著者へのメッセージ"
 
 #: indico_abstractoutcomes/forms.py
-msgid "What should change? The author sees this, signed with the committee name."
-msgstr "何を変更すべきですか？著者には委員会名の署名付きで表示されます。"
+msgid ""
+"What should change? The author sees this, signed with the committee name. A status with a message"
+" template fills this box in when you pick it."
+msgstr "何を変更すべきですか？著者には委員会名の署名付きで表示されます。メッセージのテンプレートがあるステータスを選ぶと、このボックスに入力されます。"
 
 #: indico_abstractoutcomes/forms.py
 msgid "Title"
@@ -185,7 +197,7 @@ msgstr "あなた"
 msgid "Track Convener"
 msgstr "トラック世話人"
 
-#: indico_abstractoutcomes/logic.py
+#: indico_abstractoutcomes/logic.py indico_abstractoutcomes/placeholders.py
 #, python-brace-format
 msgid "Reviewer {}"
 msgstr "審査員 {}"
@@ -201,6 +213,40 @@ msgstr "ステータスを設定できるのは、まだ判定待ちのアブス
 #: indico_abstractoutcomes/logic.py
 msgid "That status does not belong to this event."
 msgstr "そのステータスはこのイベントのものではありません。"
+
+#: indico_abstractoutcomes/placeholders.py
+msgid "The number of the abstract"
+msgstr "アブストラクトの番号"
+
+#: indico_abstractoutcomes/placeholders.py
+msgid "The title of the abstract"
+msgstr "アブストラクトのタイトル"
+
+#: indico_abstractoutcomes/placeholders.py
+msgid "The title of the event"
+msgstr "イベントのタイトル"
+
+#: indico_abstractoutcomes/placeholders.py
+msgid "The track(s) the abstract is under review in"
+msgstr "アブストラクトを審査中のトラック"
+
+#: indico_abstractoutcomes/placeholders.py
+msgid "The status, as the author sees it"
+msgstr "著者に表示されるステータス"
+
+#: indico_abstractoutcomes/placeholders.py
+msgid "The committee name shown to authors"
+msgstr "著者に表示する委員会名"
+
+#: indico_abstractoutcomes/placeholders.py
+msgid "The link to the discussion page, where the author can reply and revise"
+msgstr "著者が返信や改訂を行える議論ページへのリンク"
+
+#: indico_abstractoutcomes/placeholders.py
+msgid ""
+"The comments of the reviewers, each headed \"Reviewer 1\", \"Reviewer 2\", ... -- never their "
+"names"
+msgstr "審査員のコメント（それぞれ「審査員 1」「審査員 2」…の見出し付き。名前は表示されません）"
 
 #: indico_abstractoutcomes/plugin.py indico_abstractoutcomes/templates/list.html
 #: indico_abstractoutcomes/templates/settings.html
@@ -435,6 +481,34 @@ msgstr "委員会から改訂の依頼がありました（%(status)s）。下�
 #: indico_abstractoutcomes/templates/settings.html
 msgid "Open the outcomes list"
 msgstr "結果一覧を開く"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Who can use the outcomes list"
+msgstr "結果一覧を使える人"
+
+#: indico_abstractoutcomes/templates/settings.html
+#, python-format
+msgid ""
+"Event managers, and anyone given the <strong>Abstracts</strong> permission under <a "
+"href=\"%(protection_url)s\">Protection</a>: every track, and this settings page. That permission "
+"covers the Call for Abstracts only, not the rest of the event."
+msgstr ""
+"イベント管理者と、<a "
+"href=\"%(protection_url)s\">保護</a>で<strong>アブストラクト</strong>の権限を与えられた人：すべてのトラックと、この設定ページ。この権限はアブストラクトの募集だけに及び、イベントのそれ以外の部分には及びません。"
+
+#: indico_abstractoutcomes/templates/settings.html
+#, python-format
+msgid ""
+"Track conveners: the tracks they convene. Make someone a convener of one track, or of all tracks,"
+" with the <strong>Roles</strong> button under Reviewing on the <a href=\"%(roles_url)s\">Call for"
+" Abstracts</a> page."
+msgstr ""
+"トラック世話人：担当するトラック。<a href=\"%(roles_url)s\">アブストラクトの募集</a>ページの「審査中」にある<strong>分担</strong>ボタンで、1 "
+"つのトラックまたはすべてのトラックの世話人に指定できます。"
+
+#: indico_abstractoutcomes/templates/settings.html
+msgid "Either can be given to a person or to an event role, so that everyone in the role gets it."
+msgstr "どちらも個人に与えることも、イベントの役割に与えて、その役割の全員に与えることもできます。"
 
 #: indico_abstractoutcomes/templates/settings.html
 msgid "Statuses"

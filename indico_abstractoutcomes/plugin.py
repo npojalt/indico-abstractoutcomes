@@ -16,7 +16,7 @@ from indico.modules.events.features.base import EventFeature
 from indico.modules.events.layout.util import MenuEntryData
 from indico.web.menu import SideMenuItem
 
-from indico_abstractoutcomes import _, contract
+from indico_abstractoutcomes import _, contract, placeholders
 from indico_abstractoutcomes.blueprint import blueprint
 
 
@@ -68,6 +68,8 @@ class AbstractOutcomesPlugin(IndicoPlugin):
         self.connect(signals.event.sidemenu, self._add_display_sidemenu_items)
         self.connect(contract.discussion_url, self._discussion_url)
         self.connect(contract.outcome_label, self._outcome_label)
+        self.connect(signals.core.get_placeholders, self._get_status_message_placeholders,
+                     sender=placeholders.CONTEXT)
         if not _state_listener_installed:
             # No `active_history`: loading an expired old value would autoflush
             # before this listener could stop it. The old value is not needed.
@@ -76,6 +78,9 @@ class AbstractOutcomesPlugin(IndicoPlugin):
 
     def get_blueprints(self):
         return blueprint
+
+    def _get_status_message_placeholders(self, sender, **kwargs):
+        yield from placeholders.PLACEHOLDERS
 
     def _get_feature_definitions(self, sender, **kwargs):
         return AbstractOutcomesFeature

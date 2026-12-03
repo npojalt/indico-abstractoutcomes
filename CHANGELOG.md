@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Statuses can have a message template. Picking the status on an abstract
+  fills the message to the author in from it, with placeholders replaced --
+  including `{reviewer_comments}`, each reviewer's comment headed
+  "Reviewer n". The message box is larger.
+- The settings page, and the README, say who can use the outcomes list and
+  how to give someone access without full event management.
+
 ## 0.1.1 (2026-12-02)
 
 - Organisers with only the abstracts management permission can now open

@@ -44,11 +44,33 @@
         <div class="i-box" style="margin-bottom: 1.5em;">
             <div class="i-box-header"><div class="i-box-title">{% trans %}Set the outcome{% endtrans %}</div></div>
             <div class="i-box-content">
-                <form method="post" action="{{ url_for_plugin('abstractoutcomes.set_status', abstract) }}">
+                <form method="post" action="{{ url_for_plugin('abstractoutcomes.set_status', abstract) }}"
+                      id="abstractoutcomes-set-status" data-messages="{{ status_messages|tojson|forceescape }}">
                     {{ csrf() }}
                     {{ form_rows(status_form) }}
                     <button class="i-button highlight" type="submit">{% trans %}Set status and tell the author{% endtrans %}</button>
                 </form>
+                <script>
+                    (function() {
+                        'use strict';
+                        // Fill the message from the picked status's template, unless
+                        // the convener has written something of their own.
+                        const form = document.getElementById('abstractoutcomes-set-status');
+                        const messages = JSON.parse(form.dataset.messages);
+                        const select = form.querySelector('select[name="status_id"]');
+                        const body = form.querySelector('textarea[name="body"]');
+                        let filled = '';
+                        function fill() {
+                            if (body.value.trim() && body.value !== filled) {
+                                return;
+                            }
+                            filled = messages[select.value] || '';
+                            body.value = filled;
+                        }
+                        select.addEventListener('change', fill);
+                        fill();
+                    })();
+                </script>
                 {% if outcome %}
                     <form method="post" action="{{ url_for_plugin('abstractoutcomes.clear_status', abstract) }}" style="margin-top: .6em;">
                         {{ csrf() }}

@@ -9,6 +9,21 @@
         <a href="{{ url_for_plugin('abstractoutcomes.list', event) }}">{% trans %}Open the outcomes list{% endtrans %}</a>
     </div></div></div>
 
+    <h3 id="abstractoutcomes-access">{% trans %}Who can use the outcomes list{% endtrans %}</h3>
+    <ul class="text-superfluous" style="margin-top: 0;">
+        <li>
+            {% trans protection_url=url_for('event_management.protection', event) -%}
+                Event managers, and anyone given the <strong>Abstracts</strong> permission under <a href="{{ protection_url }}">Protection</a>: every track, and this settings page. That permission covers the Call for Abstracts only, not the rest of the event.
+            {%- endtrans %}
+        </li>
+        <li>
+            {% trans roles_url=url_for('abstracts.management', event) -%}
+                Track conveners: the tracks they convene. Make someone a convener of one track, or of all tracks, with the <strong>Roles</strong> button under Reviewing on the <a href="{{ roles_url }}">Call for Abstracts</a> page.
+            {%- endtrans %}
+        </li>
+    </ul>
+    <p class="text-superfluous">{% trans %}Either can be given to a person or to an event role, so that everyone in the role gets it.{% endtrans %}</p>
+
     <h3>{% trans %}Statuses{% endtrans %}</h3>
     <p class="text-superfluous">{% trans %}Interim outcomes the committee can give an abstract before deciding it. Accept and reject stay in Indico's own judgment step.{% endtrans %}</p>
     <table class="i-table-widget" style="margin-bottom: .8em;">
